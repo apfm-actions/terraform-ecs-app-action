@@ -19,7 +19,6 @@ resource "aws_cloudwatch_metric_alarm" "acm_days_to_expiry" {
     CertificateArn = element(concat(aws_acm_certificate.cert.*.arn, [""]), 0)
   }
   alarm_actions = [data.aws_sns_topic.techops_alert_channel.arn]
-  ok_actions    = [data.aws_sns_topic.techops_alert_channel.arn]
   tags = {
     app     = local.name
     repo    = var.github_repository
